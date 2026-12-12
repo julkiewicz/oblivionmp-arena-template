@@ -78,15 +78,6 @@ public sealed partial class Mod(
                 rpc.SendDemandPositionChange();
             }
         });
-        input.RegisterKeyBind(ModifierKeys.Control, Key.NUM_SEVEN, () =>
-        {
-            if (players.LocalMainCharacter is { } me)
-            {
-                logger.LogInformation("Sending request to switch position with local position override");
-                me.Position = RArenaCommon.Data.ArenaSpectatorStand;
-                rpc.SendDemandPositionChange();
-            }
-        });
 #endif
     }
 }
