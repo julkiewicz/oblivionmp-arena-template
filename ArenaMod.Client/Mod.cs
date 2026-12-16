@@ -22,11 +22,15 @@ public sealed partial class Mod(
 
     private RpcHandlers rpc => services.Resolve<RpcHandlers>();
 
-    // Runs once when the mod loads, before Start. Register RPC handlers, services and components.
-    private void Init()
+    // Runs in the scan, before anything is built. Register what the mod's services and RPC handlers take.
+    private static void Register(IDependencyContainer services)
     {
         services.RegisterSingleton<ArenaUtils>();
+    }
 
+    // Runs once when the mod loads, before Start.
+    private void Init()
+    {
         input.RegisterKeyBind(ModifierKeys.Control | ModifierKeys.Shift, Key.P, () =>
         {
             if (players.LocalMainCharacter is { } me)
